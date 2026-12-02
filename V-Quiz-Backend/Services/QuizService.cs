@@ -56,13 +56,7 @@ namespace V_Quiz_Backend.Services
                     QuestionsAnswered = 0,
                     TargetQuestionCount = session.TargetQuestionCount
                 },
-                Question = new QuestionResponseDto
-                {
-                    QuestionId = question.QuestionId,
-                    QuestionText = question.QuestionText,
-                    Options = question.Options,
-                    TimeLimitMs = 30000
-                }
+                Question = QuestionResponseDto.ForClient(question)
             });
         }
 
@@ -115,13 +109,7 @@ namespace V_Quiz_Backend.Services
                     QuestionsAnswered = session.UsedQuestions.Count,
                     TargetQuestionCount = session.TargetQuestionCount
                 },
-                Question = new QuestionResponseDto
-                {
-                    QuestionId = q.QuestionId,
-                    QuestionText = q.QuestionText,
-                    Options = q.Options,
-                    TimeLimitMs = 30000
-                }
+                Question = QuestionResponseDto.ForClient(shuffled)
             });
         }
 
