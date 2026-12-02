@@ -91,8 +91,9 @@ namespace V_Quiz_Backend.Services
                     Category = q.Category,
                     ShuffledOptions = q.Options,
                     CorrectIndex = q.CorrectIndex,
+                    Explanation = q.Explanation,
                     AskedAtUtc = DateTime.UtcNow,
-                    TimeLimitMs = 30000   // Adding timelimit (30sek) to answered question
+                    TimeLimitMs = QuestionResponseDto.TimeLimitFor(q.Audience)
                 };
                 await _repo.SetCurrentQuestionAsync(sessionId, question);
                 return ServiceResponse<bool>.Ok(true, "Current question set successfully.");

@@ -47,7 +47,8 @@ namespace V_Quiz_Backend.Services
                 Options = question.Options,
                 Audience = question.Audience,
                 CorrectIndex = question.CorrectIndex,
-                Category = question.Category
+                Category = question.Category,
+                Explanation = question.Explanation
             });
         }
 
