@@ -55,5 +55,16 @@ namespace V_Quiz_Backend.Models
         [BsonElement("topic")]
         public string? Topic { get; set; }
 
+        [BsonElement("sireRef")]
+        [BsonIgnoreIfNull]
+        public SireRef? SireRef { get; set;}
+
+        [BsonElement("explanation")]
+        [BsonIgnoreIfNull]
+        public string? Explanation { get; set; }
+
+        [BsonElement("inspectorExpects")]
+        [BsonIgnoreIfNull]
+        public string? InspectorExpects { get; set; }
     }
 }
