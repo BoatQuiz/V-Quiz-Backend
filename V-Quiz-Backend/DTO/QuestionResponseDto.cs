@@ -4,6 +4,8 @@ namespace V_Quiz_Backend.DTO
     public class QuestionResponseDto
     {
         public const int DefaultTimeLimitMs = 30000; // 30 seconds
+        public static int? TimeLimitFor(string? audience) =>
+            audience == "SIRE" ? null : DefaultTimeLimitMs;
         public string QuestionId { get; set; }
         public string QuestionText { get; set; }
         public string Category { get; set; }
@@ -11,6 +13,7 @@ namespace V_Quiz_Backend.DTO
         public int CorrectIndex { get; set; }
         public int? TimeLimitMs { get; set; }
         public string? Audience { get; set; }
+        public string? Explanation { get; set; }
 
         public static QuestionResponseDto ForClient(QuestionResponseDto q) => new()
         {
@@ -18,7 +21,7 @@ namespace V_Quiz_Backend.DTO
             QuestionText = q.QuestionText,
             Options = q.Options,
             Audience = q.Audience,
-            TimeLimitMs = q.Audience == "SIRE" ? null : DefaultTimeLimitMs
+            TimeLimitMs = TimeLimitFor(q.Audience)
         };
     }
 }

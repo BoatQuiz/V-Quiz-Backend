@@ -155,7 +155,7 @@ namespace V_Quiz_Backend.Services
             };
 
             // 7. Skriv till databasen
-            bool isLastQuestion = session.UsedQuestions.Count >= session.TargetQuestionCount;
+            bool isLastQuestion = session.UsedQuestions.Count +1 >= session.TargetQuestionCount;
 
             await _sessionService.AppendAnsweredQuestionAsync(session, usedQuestion);
 
@@ -165,10 +165,9 @@ namespace V_Quiz_Backend.Services
             {
                 IsCorrect = isCorrect,
                 CorrectIndex = session.CurrentQuestion.CorrectIndex,
-                
+                Explanation = session.CurrentQuestion.Explanation,
                 QuestionsAnswered = session.UsedQuestions.Count + 1,
                 Score = session.UsedQuestions.Count(q => q.AnsweredCorrectly) + (isCorrect ? 1 : 0),
-
                 IsLastQuestion = isLastQuestion
             });
         }

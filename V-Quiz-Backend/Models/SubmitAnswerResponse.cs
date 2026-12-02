@@ -8,5 +8,6 @@
         public bool IsLastQuestion { get; set; }
         public int Score { get; set; }
         public int QuestionsAnswered { get; set; }
+        public string? Explanation { get; set; }
     }
 }
